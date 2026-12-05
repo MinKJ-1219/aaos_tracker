@@ -9,6 +9,21 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 > 다를 수 있으므로, 코드를 작성하기 전에 `node_modules/next/dist/docs/`의
 > 관련 문서를 먼저 확인할 것 (AGENTS.md 참고).
 
+## 프로젝트 맥락
+
+- 프로젝트: AAOS Tracker — Notion을 CMS로 사용하는 AAOS 학습 로드맵 & 진행 트래커
+- 요구사항: @docs/PRD.md (새 작업 전에 먼저 읽을 것)
+- 원격 저장소: https://github.com/MinKJ-1219/aaos_tracker.git
+- 확정 결정: `/roadmap` 별도 페이지, Notion Status 타입(예정/진행/완료),
+  갱신 주기 24시간(`revalidate = 86400`), 배포는 이번 범위 제외
+- 현재 상태: PRD 작성 완료, GitHub 업로드 완료, **구현 시작 전**
+- 다음 할 일: Notion DB·Integration 준비 → `@notionhq/client` 설치 →
+  `src/lib/notion.ts` → `/roadmap` 페이지 → `siteConfig` 정리 및 데모 페이지
+  제거 → typecheck/lint/format:check → `code-reviewer` 검토
+- Notion 토큰(`NOTION_TOKEN`, `NOTION_DATA_SOURCE_ID`)은 `.env.local`에만 두고
+  채팅·커밋에 노출하지 않는다. 작업을 진행할 때마다 위 "현재 상태"와
+  "다음 할 일"을 갱신한다.
+
 ## 명령어
 
 ```bash
